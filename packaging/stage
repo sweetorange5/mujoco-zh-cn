@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Stage only the redistributable, tracked project files in a new install root.
+set -euo pipefail
+umask 022
+root=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
+target=$(realpath -m -- "${1:?用法：bash packaging/stage 新的安装根目录}")
+if [[ -e $target ]]; then
+    echo '请指定尚不存在的安装根目录。' >&2
+    exit 1
+fi
+app="$target/opt/mujoco-zh-cn"
+mkdir -p -- "$app"
+git -C "$root" ls-files -z -- LICENSE NOTICE AGENTS.md CONTRIBUTING.md README.md start.sh docs examples licenses python runtime scripts source |
+    tar -C "$root" --mode='u+rwX,go+rX,go-w' --null --verbatim-files-from --files-from=- -cf - |
+    tar -C "$app" -xf -
+install -Dm755 "$root/packaging/common/mujoco-zh-cn" "$target/usr/bin/mujoco-zh-cn"
+install -Dm644 "$root/packaging/common/mujoco-zh-cn.desktop" "$target/usr/share/applications/mujoco-zh-cn.desktop"
+install -Dm644 "$root/packaging/common/io.github.sweetorange5.mujoco_zh_cn.metainfo.xml" "$target/usr/share/metainfo/io.github.sweetorange5.mujoco_zh_cn.metainfo.xml"
+install -Dm644 "$root/packaging/common/mujoco-zh-cn.png" "$target/usr/share/icons/hicolor/256x256/apps/mujoco-zh-cn.png"
+install -Dm644 "$root/NOTICE" "$target/usr/share/doc/mujoco-zh-cn/NOTICE"
+install -m644 "$root/LICENSE" "$target/usr/share/doc/mujoco-zh-cn/copyright"
+ln -s ../../../../opt/mujoco-zh-cn/docs "$target/usr/share/doc/mujoco-zh-cn/guides"

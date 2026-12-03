@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=MuJoCo 简体中文模拟器
+Comment=打开机械臂场景，查看和控制物理仿真
+Exec=mujoco-zh-cn --desktop %f
+Icon=mujoco-zh-cn
+Terminal=false
+Categories=Science;Robotics;
+Keywords=MuJoCo;robotics;机械臂;仿真;
+Actions=Replay;
+
+[Desktop Action Replay]
+Name=观看机械臂自动插销
+Exec=mujoco-zh-cn --desktop --replay

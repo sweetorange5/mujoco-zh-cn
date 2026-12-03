@@ -1,0 +1,24 @@
+pkgname=mujoco-zh-cn
+pkgver=3.9.0
+pkgrel=2
+pkgdesc='MuJoCo simulator with a Simplified Chinese interface, offline Python viewer and robotic arm example'
+arch=('x86_64')
+url='https://github.com/sweetorange5/mujoco-zh-cn'
+license=('Apache-2.0' 'LicenseRef-MuJoCo-bundled')
+depends=('glibc>=2.34' 'gcc-libs' 'bash' 'coreutils' 'grep' 'util-linux'
+         'tar' 'gzip' 'freetype2' 'fontconfig' 'libglvnd' 'libx11' 'libxext'
+         'libxcursor' 'libxi' 'libxinerama' 'libxrandr' 'libxrender'
+         'libxxf86vm' 'wayland' 'libxkbcommon')
+optdepends=('mesa: Mesa graphics drivers and software OpenGL'
+            'curl: download optional training wheels'
+            'ca-certificates: verify HTTPS for optional downloads')
+options=('!strip' '!debug' '!lto' '!purge' '!zipman' '!libtool' 'staticlibs' 'emptydirs')
+
+package() {
+    cp -R --preserve=mode,timestamps,links -- "${MUJOCO_ARCH_PAYLOAD:?}/." "$pkgdir/"
+    find "$pkgdir" -type d -exec chmod 755 {} +
+    find "$pkgdir" -type f -perm /022 -exec chmod go-w {} +
+    install -d "$pkgdir/usr/share/licenses/$pkgname"
+    ln -s "/opt/$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    ln -s "/opt/$pkgname/licenses" "$pkgdir/usr/share/licenses/$pkgname/third-party"
+}

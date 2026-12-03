@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Repackage the common installation tree with Arch Linux's standard makepkg.
+set -euo pipefail
+if [[ $# != 2 ]]; then
+    echo '用法：bash packaging/build-arch 系统文件树 输出目录' >&2
+    exit 2
+fi
+pkg=$(cd -- "$(dirname -- "$0")" && pwd -P)
+export MUJOCO_ARCH_PAYLOAD
+MUJOCO_ARCH_PAYLOAD=$(realpath -- "$1")
+[[ -x "$MUJOCO_ARCH_PAYLOAD/usr/bin/mujoco-zh-cn" ]] || { echo '缺少 MuJoCo 启动程序。' >&2; exit 1; }
+if ! command -v makepkg >/dev/null || [[ $(id -u) == 0 ]]; then
+    echo '请在安装了 makepkg 和 fakeroot 的 Arch Linux 环境中使用普通用户构建。' >&2
+    exit 1
+fi
+mkdir -p -- "$2"
+dest=$(realpath -- "$2")
+stage=$(mktemp -d)
+trap 'rm -r -- "$stage"' EXIT
+cp -- "$pkg/arch/PKGBUILD" "$stage/"
+(
+    cd -- "$stage"
+    export PACKAGER='MuJoCo zh-CN project <sweetorange5@users.noreply.github.com>'
+    # Runtime dependencies are resolved by pacman on the target machine.
+    PKGDEST="$stage" PKGEXT=.pkg.tar.zst makepkg --nodeps --noconfirm
+)
+name=mujoco-zh-cn-3.9.0-2-x86_64.pkg.tar.zst
+mv -- "$stage/$name" "$dest/$name"

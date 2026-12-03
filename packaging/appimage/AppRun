@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+mountpoint=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+exec /bin/sh "$mountpoint/opt/mujoco-zh-cn/scripts/launch" "$@"

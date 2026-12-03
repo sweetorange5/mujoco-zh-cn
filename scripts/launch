@@ -1,0 +1,30 @@
+#!/bin/sh
+# Resolve the application relative to this file, including when run from AppImage.
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+if [ "${1:-}" = --desktop ]; then
+    shift
+    cd -- "${HOME:?}"
+fi
+case ${1:-} in
+    --check) shift; exec bash "$root/scripts/check" "$@" ;;
+    --replay) shift; exec bash "$root/scripts/replay" "$@" ;;
+    --python) shift; exec bash "$root/scripts/python" "$@" ;;
+    --setup-python) shift; exec bash "$root/scripts/setup-python" "$@" ;;
+    --tool) shift; exec sh "$root/scripts/mujoco" "$@" ;;
+    --help|-h)
+        cat <<'EOF'
+MuJoCo 3.9.0 简体中文版
+  mujoco-zh-cn [模型.xml 或模型.mjb]          打开模拟器（默认六轴机械臂）
+  mujoco-zh-cn --check                       验证模型、引擎和中文诊断
+  mujoco-zh-cn --replay [--seed 930000]      观看机械臂自动插销
+  mujoco-zh-cn --replay --headless           无窗口运行默认策略
+  mujoco-zh-cn --python [Python 参数]        使用离线 Python
+  mujoco-zh-cn --setup-python --training     安装可选训练依赖
+  mujoco-zh-cn --tool 命令 [参数]            使用 compile、record、testspeed 等工具
+EOF
+        exit 0 ;;
+    --) shift ;;
+    -*) printf '未知选项 %s。可运行 --help 查看用法。\n' "$1" >&2; exit 2 ;;
+esac
+exec sh "$root/start.sh" "$@"

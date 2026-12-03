@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Build a relocatable working tree, then let dpkg-deb record files as root:root.
+set -euo pipefail
+if [[ $# != 2 ]]; then
+    echo '用法：bash packaging/build-deb 系统文件树 输出目录' >&2
+    exit 2
+fi
+packaging=$(cd -- "$(dirname -- "$0")" && pwd -P)
+payload=$(realpath -- "$1")
+output=$(realpath -m -- "$2")
+if [[ ! -f "$payload/opt/mujoco-zh-cn/start.sh" || -e "$payload/DEBIAN" ]]; then
+    echo '请传入包含 /opt/mujoco-zh-cn/start.sh 的干净系统文件树。' >&2
+    exit 1
+fi
+case "$output/" in
+    "$payload/"*) echo '请将输出目录放在系统文件树之外。' >&2; exit 1 ;;
+esac
+mkdir -p -- "$output"
+work=$(mktemp -d -- "$output/.deb.XXXXXXXX")
+trap 'rm -r -- "$work"' EXIT
+mkdir -m 0755 -- "$work/tree"
+cp -a -- "$payload/." "$work/tree/"
+mkdir -m 0755 -- "$work/tree/DEBIAN"
+install -m 0644 -- "$packaging/deb/control" "$work/tree/DEBIAN/control"
+size=$(du -sk --apparent-size -- "$work/tree" | cut -f1)
+printf 'Installed-Size: %s\n' "$size" >> "$work/tree/DEBIAN/control"
+(
+    cd -- "$work/tree"
+    find . -path ./DEBIAN -prune -o -type f -printf '%P\0' |
+        LC_ALL=C sort -z | xargs -0 -r md5sum > DEBIAN/md5sums
+)
+name=mujoco-zh-cn_3.9.0-2_amd64.deb
+dpkg-deb --root-owner-group -Zxz -z3 --build "$work/tree" "$work/$name"
+chmod 0644 "$work/$name"
+mv -- "$work/$name" "$output/$name"

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.sweetorange5.mujoco_zh_cn</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <name>MuJoCo 简体中文模拟器</name>
+  <summary>用中文调节六轴机械臂，观察接触并回放自动插销</summary>
+  <description>
+    <p>在图形窗口中加载模型、调整关节并检查接触力。资源包包括简体中文字体、六轴插销场景、离线 Python 查看器、训练好的 PPO 策略和中文教学。</p>
+  </description>
+  <launchable type="desktop-id">mujoco-zh-cn.desktop</launchable>
+  <provides><binary>mujoco-zh-cn</binary></provides>
+  <url type="homepage">https://github.com/sweetorange5/mujoco-zh-cn</url>
+  <url type="bugtracker">https://github.com/sweetorange5/mujoco-zh-cn/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="3.9.0-2" date="2026-12-03"/></releases>
+</component>

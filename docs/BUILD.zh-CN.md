@@ -43,3 +43,18 @@ PYGLFW_LIBRARY_VARIANT=x11 xvfb-run -a python source/verify-python.py
 ## 生成可分享压缩包
 
 在 Git 检出目录运行 `bash scripts/make-release`。脚本将当前已提交版本导出到 `dist/`，生成 Linux 资源包和 `SHA256SUMS`。在 `dist/` 内运行 `sha256sum -c SHA256SUMS` 可复核下载文件。
+
+## 重建 Linux 安装包
+
+在 Git 检出目录中使用 `packaging/stage`，它从受 Git 跟踪的运行文件、源码和文档创建一个新的标准 Linux 安装目录树。四种包使用同一份应用文件。下面的构建器按需分别运行，输出目录可复用。
+
+```bash
+work=$(mktemp -d)
+bash packaging/stage "$work/root"
+bash packaging/build-deb "$work/root" "$work/out"
+bash packaging/build-rpm "$work/root" "$work/out"
+bash packaging/build-arch "$work/root" "$work/out"
+bash packaging/build-appimage "$work/root" "$work/out"
+```
+
+DEB 需要 `dpkg-deb`，RPM 需要 `rpmbuild`。Arch 包在装有 makepkg 和 fakeroot 的 Arch 环境中由普通用户构建。AppImage 需要 `mksquashfs`，构建脚本校验随包的固定版本运行时。AppImage 上游的版权、依赖声明和重建来源见 [AppImage 运行时](https://github.com/sweetorange5/mujoco-zh-cn/blob/v3.9.0-zh.2/packaging/appimage/README.md)。

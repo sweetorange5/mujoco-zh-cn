@@ -2,20 +2,29 @@
 
 用中文操作 MuJoCo，手动调节一台六轴机械臂，或观看它用训练好的策略完成水平插销。Linux 桌面版、简体中文字体、模型、回放权重、Python 运行环境、常用指令和汉化源码都在同一个资源包里。
 
-**[下载 Linux x86_64 完整资源包](https://github.com/sweetorange5/mujoco-zh-cn/releases/download/v3.9.0-zh.1/mujoco-zh-cn-3.9.0-1-linux-x86_64.tar.gz)** · [下载 SHA-256 校验文件](https://github.com/sweetorange5/mujoco-zh-cn/releases/download/v3.9.0-zh.1/SHA256SUMS) · [查看发行说明](https://github.com/sweetorange5/mujoco-zh-cn/releases/tag/v3.9.0-zh.1)
+**[下载 Ubuntu / Debian 安装包（.deb）](https://github.com/sweetorange5/mujoco-zh-cn/releases/download/v3.9.0-zh.2/mujoco-zh-cn_3.9.0-2_amd64.deb)** · [选择其他系统的安装包](docs/INSTALL.zh-CN.md) · [全部下载与 SHA-256](https://github.com/sweetorange5/mujoco-zh-cn/releases/tag/v3.9.0-zh.2)
 
 ![中文模拟器中加载的六轴机械臂，左右面板可调节仿真和控制参数](docs/images/simulator.png)
 
-## 下载后打开
+## 安装并打开
 
-在下载目录打开终端。将上面的压缩包和校验文件放到一起，然后运行：
+**Ubuntu 或 Debian 桌面用户**可以双击下载的 DEB，在软件安装器中点“安装”，然后在应用菜单搜索 **MuJoCo 简体中文模拟器**。终端安装请在下载文件的目录执行：
 
 ```bash
-sha256sum -c SHA256SUMS
-tar -xzf mujoco-zh-cn-3.9.0-1-linux-x86_64.tar.gz
-cd mujoco-zh-cn-3.9.0-1
-bash start.sh
+sudo apt install ./mujoco-zh-cn_3.9.0-2_amd64.deb
+mujoco-zh-cn --check
+mujoco-zh-cn
 ```
+
+| 使用环境 | 下载 |
+| --- | --- |
+| Ubuntu、Debian | [DEB 安装包](https://github.com/sweetorange5/mujoco-zh-cn/releases/download/v3.9.0-zh.2/mujoco-zh-cn_3.9.0-2_amd64.deb) |
+| Fedora | [RPM 安装包](https://github.com/sweetorange5/mujoco-zh-cn/releases/download/v3.9.0-zh.2/mujoco-zh-cn-3.9.0-2.x86_64.rpm) |
+| Arch Linux、Manjaro | [pacman 安装包](https://github.com/sweetorange5/mujoco-zh-cn/releases/download/v3.9.0-zh.2/mujoco-zh-cn-3.9.0-2-x86_64.pkg.tar.zst) |
+| 兼容 Linux 桌面，免管理员权限 | [单文件 AppImage](https://github.com/sweetorange5/mujoco-zh-cn/releases/download/v3.9.0-zh.2/MuJoCo-zh-CN-3.9.0-2-x86_64.AppImage) |
+| 需要直接解压的运行环境和源码 | [完整便携包](https://github.com/sweetorange5/mujoco-zh-cn/releases/download/v3.9.0-zh.2/mujoco-zh-cn-3.9.0-2-linux-x86_64.tar.gz) |
+
+详细图形安装步骤、各系统对应的命令、离线验证和卸载方法见[安装教程](docs/INSTALL.zh-CN.md)。系统包安装后，可在任意目录运行 `mujoco-zh-cn --replay --seed 930000` 观看自动插销。下方涉及 `bash scripts/…` 的示例从项目根目录运行，系统包的项目根目录为 `/opt/mujoco-zh-cn`。
 
 窗口打开后，拖动右侧“控制”面板的肩部滑块观察运动。按 **空格** 暂停，按 **→** 前进一步，按 **F1** 打开中文快捷键帮助。通过 Git 克隆或 GitHub 的 Download ZIP 取得项目时，也可以进入解压后的根目录运行 `bash start.sh`。
 

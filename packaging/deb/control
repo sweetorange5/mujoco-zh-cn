@@ -1,0 +1,18 @@
+Package: mujoco-zh-cn
+Version: 3.9.0-2
+Section: science
+Priority: optional
+Architecture: amd64
+Maintainer: MuJoCo zh-CN project <sweetorange5@users.noreply.github.com>
+Homepage: https://github.com/sweetorange5/mujoco-zh-cn
+Depends: libc6 (>= 2.34), libgcc-s1, libstdc++6, libfreetype6, libfontconfig1,
+ libgl1, libegl1, libx11-6, libx11-xcb1, libxext6, libxcursor1, libxi6,
+ libxinerama1, libxrandr2, libxrender1, libxxf86vm1,
+ libwayland-client0, libwayland-cursor0, libwayland-egl1, libxkbcommon0,
+ bash, coreutils, util-linux, tar, gzip
+Recommends: libgl1-mesa-dri
+Suggests: curl, ca-certificates
+Description: MuJoCo 3.9.0 simulator with a Simplified Chinese interface
+ This community build includes a Chinese desktop simulator, an offline Python
+ viewer, a six-axis robot arm, PPO replay, and tutorials for users and AI tools.
+ The prebuilt runtime requires an x86-64 processor with AVX.

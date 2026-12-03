@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# 将共用的安装目录树制作为本地可安装的 RPM。
+set -euo pipefail
+if [[ $# != 2 ]]; then
+    echo "用法：bash packaging/build-rpm 安装目录树 输出目录" >&2
+    exit 2
+fi
+payload=$(realpath -- "$1")
+output=$(realpath -m -- "$2")
+recipe=$(cd -- "$(dirname -- "$0")/rpm" && pwd -P)
+[[ -x "$payload/opt/mujoco-zh-cn/start.sh" && -d "$payload/usr/bin" ]] || {
+    echo "安装目录树缺少 MuJoCo 启动器或系统命令目录。" >&2
+    exit 1
+}
+command -v rpmbuild >/dev/null || { echo "需要 rpmbuild（Fedora 中由 rpm-build 提供）。" >&2; exit 1; }
+work=$(mktemp -d)
+trap 'rm -r -- "$work"' EXIT
+mkdir -p "$work"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS} "$output"
+export MUJOCO_RPM_PAYLOAD="$payload"
+# /opt 下的应用目录由本包管理；/usr 下只登记自身的文件和自有目录。
+(
+    cd -- "$payload"
+    echo '/opt/mujoco-zh-cn'
+    find usr -type d -name mujoco-zh-cn -printf '%%dir "/%p"\n'
+    find usr \( -type f -o -type l \) ! -path 'usr/share/doc/mujoco-zh-cn/copyright' ! -path 'usr/share/doc/mujoco-zh-cn/NOTICE' -printf '"/%p"\n'
+    echo '%license "/usr/share/doc/mujoco-zh-cn/copyright"'
+    echo '%license "/usr/share/doc/mujoco-zh-cn/NOTICE"'
+) | LC_ALL=C sort > "$work/SOURCES/files.list"
+rpmbuild -bb --target=x86_64 --define "_topdir $work" "$recipe/mujoco-zh-cn.spec"
+rpmfile="$work/RPMS/x86_64/mujoco-zh-cn-3.9.0-2.x86_64.rpm"
+test -s "$rpmfile"
+install -m 0644 "$rpmfile" "$output/"

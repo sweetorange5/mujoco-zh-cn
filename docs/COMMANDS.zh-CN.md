@@ -1,6 +1,6 @@
 # MuJoCo 3.9.0 常用指令速查
 
-适用于 MuJoCo 3.9.0 简体中文版 Linux 资源包。在解压后的目录（含 `start.sh`、`scripts/` 和 `examples/`）打开终端。下文命令都从这里执行。首次体验见[快速上手](QUICKSTART.zh-CN.md)。
+适用于 MuJoCo 3.9.0 简体中文版 Linux 资源包。安装 DEB、RPM 或 Arch 包后，可从任意目录运行 `mujoco-zh-cn --help`、`mujoco-zh-cn --check` 和 `mujoco-zh-cn --replay`。要执行下表中使用相对路径的命令，先进入 `/opt/mujoco-zh-cn`，将导出、录像及训练结果写入个人可写目录。解压版请在解压后的目录（含 `start.sh`、`scripts/` 和 `examples/`）打开终端。下文命令都从这里执行。首次体验见[快速上手](QUICKSTART.zh-CN.md)。
 
 ## 在终端启动
 

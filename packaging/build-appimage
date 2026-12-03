@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+pkg=$(cd -- "$(dirname -- "$0")" && pwd -P)
+payload=$(realpath -- "${1:?用法：bash packaging/build-appimage 安装根目录 输出目录}")
+dest=$(realpath -m -- "${2:?需要输出目录}")
+mkdir -p -- "$dest"
+stage=$(mktemp -d -- "$dest/.appimage.XXXXXX")
+trap 'rm -r -- "$stage"' EXIT
+runtime="$pkg/appimage/runtime-x86_64"
+echo "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46  $runtime" | sha256sum --quiet --check
+app="$stage/AppDir"
+mkdir -p -- "$app/opt"
+cp -a --reflink=auto "$payload/opt/mujoco-zh-cn" "$app/opt/"
+install -m755 "$pkg/appimage/AppRun" "$app/AppRun"
+install -m644 "$pkg/appimage/LICENSE.runtime" "$app/opt/mujoco-zh-cn/licenses/AppImage-runtime.txt"
+install -m644 "$pkg/common/mujoco-zh-cn.png" "$app/mujoco-zh-cn.png"
+ln -s mujoco-zh-cn.png "$app/.DirIcon"
+sed 's/^Exec=mujoco-zh-cn/Exec=AppRun/' "$pkg/common/mujoco-zh-cn.desktop" > "$app/mujoco-zh-cn.desktop"
+name=MuJoCo-zh-CN-3.9.0-2-x86_64.AppImage
+mksquashfs "$app" "$stage/content.sqfs" -all-root -noappend -no-xattrs -comp gzip -processors 4 -no-progress > /dev/null
+cat "$runtime" "$stage/content.sqfs" > "$stage/$name"
+chmod 755 "$stage/$name"
+mv -- "$stage/$name" "$dest/$name"

@@ -6,30 +6,14 @@
 
 ## 打开第一个场景
 
-1. 从项目的 Releases 下载 `mujoco-zh-cn-3.9.0-1-linux-x86_64.tar.gz` 与 `SHA256SUMS`，放进同一个目录。在这个目录打开终端执行下面三行。第一行应打印该资源包的 `OK` 或“成功”，再进行解压。
+如果还没有安装，请先按[分系统安装教程](INSTALL.zh-CN.md)选择 DEB、RPM、Arch 包或免安装版。下面两种入口会打开同一个机械臂场景。
 
-   ```bash
-   sha256sum --ignore-missing -c SHA256SUMS
-   tar -xzf mujoco-zh-cn-3.9.0-1-linux-x86_64.tar.gz
-   cd mujoco-zh-cn-3.9.0-1
-   ```
-
-   已经解压或从 GitHub 克隆的读者，可以直接在含 `start.sh`、`scripts/` 和 `examples/` 的资源包根目录打开终端。
-2. 运行离线自检，验证运行时与随包场景。
-
-   ```bash
-   bash scripts/check
-   ```
-
-3. 在图形桌面的终端中打开机械臂。
-
-   ```bash
-   bash start.sh
-   ```
+- **系统安装包**。从应用菜单打开“MuJoCo 简体中文模拟器”，也可在个人主目录的终端中运行 `mujoco-zh-cn --check` 检查安装，再运行 `mujoco-zh-cn`。自动插销用 `mujoco-zh-cn --replay --seed 930000`。
+- **解压的便携包或 Git 检出目录**。在含 `start.sh` 的根目录打开终端，运行 `bash scripts/check`，然后运行 `bash start.sh`。AppImage 可双击启动。
 
 窗口中应出现“单臂机械臂水平插销”场景，左边能看到“文件”“选项”“仿真”，右边有“关节”和“控制”。如果右侧面板收起了，按 `Shift+Tab`。按 `F1` 可以随时查看中文快捷键。
 
-希望从应用菜单日常启动时，可运行 `bash scripts/install-desktop` 为当前用户登记“MuJoCo 简体中文模拟器”。从菜单启动时，截图和导出保存到用户主目录。移动资源包后，再次运行登记命令即可。
+使用解压版且希望从应用菜单日常启动时，可运行 `bash scripts/install-desktop` 为当前用户登记“MuJoCo 简体中文模拟器”。从菜单启动时，截图和导出保存到用户主目录。移动资源包后，再次运行登记命令即可。
 
 ## 让机械臂动起来
 
@@ -40,7 +24,7 @@
 
 ## 观看自动插入
 
-关闭手动窗口，在同一目录准备 Python 环境并启动回放。首次运行会将随包的 CPython 和依赖解包到用户缓存，可以离线完成。默认缓存位于 `~/.cache/mujoco-zh-cn/`，设置了 `XDG_CACHE_HOME` 时使用对应目录。
+关闭手动窗口。下面脚本在项目根目录运行；系统包可以先执行 `cd /opt/mujoco-zh-cn`，或者直接使用上一节的全局回放命令。首次运行会将随包的 CPython 和依赖解包到用户缓存，可以离线完成。默认缓存位于 `~/.cache/mujoco-zh-cn/`，设置了 `XDG_CACHE_HOME` 时使用对应目录。
 
 ```bash
 bash scripts/setup-python

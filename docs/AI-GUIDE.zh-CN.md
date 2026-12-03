@@ -1,5 +1,7 @@
 # 给 AI 的 MuJoCo 操作指南
 
+系统包提供全局入口 `mujoco-zh-cn`。确认安装状态后，从普通用户账号运行 `mujoco-zh-cn --check` 和 `mujoco-zh-cn --replay --headless --seed 930000`。需要查阅或运行下文的相对路径示例时，系统包的根目录是 `/opt/mujoco-zh-cn`。把用户模型或输出放在可写目录。各发行版的安装、查询和卸载命令见[安装教程](INSTALL.zh-CN.md)。
+
 适用于协助用户运行、检查和修改这套 MuJoCo 3.9.0 简体中文资源包的代码助手。以下命令均从含有 `start.sh` 的资源包根目录执行，原生程序通过 Bash 启动器加载随包引擎、插件和字体。
 
 ## 根据任务选择入口
