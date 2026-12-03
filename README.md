@@ -19,7 +19,7 @@ bash start.sh
 
 窗口打开后，拖动右侧“控制”面板的肩部滑块观察运动。按 **空格** 暂停，按 **→** 前进一步，按 **F1** 打开中文快捷键帮助。通过 Git 克隆或 GitHub 的 Download ZIP 取得项目时，也可以进入解压后的根目录运行 `bash start.sh`。
 
-预编译版面向 **Linux x86_64 桌面**，需要支持 AVX 的处理器、glibc 2.34 或更高版本。桌面窗口需要可用的 OpenGL 驱动和图形会话。包内提供中文字体。无显示器的主机可以执行 `bash scripts/check`，检查模型编译、二进制模型回读、物理步进和中文诊断。使用缺少 AVX 的处理器或其他工具链时请参阅[源码构建指南](docs/BUILD.zh-CN.md)。
+预编译版面向 **Linux x86_64 桌面**，需要支持 AVX 的处理器、glibc 2.34 或更高版本。原生桌面版已在 Ubuntu 22.04 和 24.04 图形环境验证。窗口需要可用的 OpenGL 驱动，中文字体由资源包提供。无显示器的主机可以执行 `bash scripts/check`，检查模型编译、二进制模型回读、物理步进和中文诊断。使用缺少 AVX 的处理器或其他工具链时请参阅[源码构建指南](docs/BUILD.zh-CN.md)。
 
 ## 接下来想做什么
 
@@ -35,7 +35,7 @@ bash start.sh
 | 将启动器添加到当前用户的 Linux 应用菜单 | `bash scripts/install-desktop` |
 | 编译汉化源码或制作发行压缩包 | [构建与验收](docs/BUILD.zh-CN.md) |
 
-首次使用 Python 查看器或内置策略回放时，启动器会从包内文件准备独立环境。用自己的 Stable-Baselines3 权重或重新训练时，运行 `bash scripts/setup-python --training` 安装训练依赖。
+首次使用 Python 查看器或内置策略回放时，启动器会离线展开随包的 CPython 3.12，用户缓存约占 216 MiB。默认 PPO 回放在 Ubuntu 22.04 和 24.04 均完成插销，种子 `930000` 的插入深度为 22.031 毫米。用自己的 Stable-Baselines3 权重或重新训练时，运行 `bash scripts/setup-python --training` 联网安装 CPU 训练依赖。
 
 ![腕部相机下的自动插销回放，画面显示中文任务阶段、插入深度和误差](docs/images/replay.png)
 
@@ -54,4 +54,4 @@ bash start.sh
 
 ## 项目与许可
 
-这是对 MuJoCo 3.9.0 的社区简体中文发行。MuJoCo 源码及本项目新增代码的许可见 [Apache License 2.0](LICENSE)。第三方库、字体和工具链保留各自许可，详见[版权声明](NOTICE)。欢迎提交可复现的问题和翻译改进，步骤见[参与维护](CONTRIBUTING.md)。上游项目见 [Google DeepMind MuJoCo](https://github.com/google-deepmind/mujoco)。
+这是对 MuJoCo 3.9.0 的社区简体中文发行。MuJoCo 源码及本项目新增代码的许可见 [Apache License 2.0](LICENSE) 和[版权声明](NOTICE)。第三方库、字体和工具链的许可及来源见[许可索引](licenses/README.zh-CN.md)。欢迎提交可复现的问题和翻译改进，步骤见[参与维护](CONTRIBUTING.md)。上游项目见 [Google DeepMind MuJoCo](https://github.com/google-deepmind/mujoco)。

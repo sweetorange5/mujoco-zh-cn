@@ -10,6 +10,8 @@
 | 打开空窗口，再把模型文件拖进去 | `bash scripts/mujoco simulate` |
 | 用 Python 查看器打开机械臂 | `bash scripts/python -m mujoco.viewer --mjcf=examples/arm/scene.xml` |
 | 观看训练好的 PPO 策略自动插销 | `bash scripts/replay --seed 930000` |
+| 在服务器上执行 PPO 插入并查看结果 | `bash scripts/replay --headless --seed 930000` |
+| 在应用菜单中登记模拟器 | `bash scripts/install-desktop` |
 | 用同一个种子观看基线控制器 | `bash scripts/replay --baseline --seed 930000` |
 | 打开精简的基础查看器 | `bash scripts/mujoco basic examples/arm/scene.xml` |
 | 检查原生运行环境 | `bash scripts/mujoco --check` |

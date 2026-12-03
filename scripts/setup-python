@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
+mode=${1:-}
+case "$mode" in
+    --help|-h)
+        echo '用法：bash scripts/setup-python [--replay | --training]'
+        echo '默认离线准备中文 Python 查看器、基线和内置 PPO 回放。--training 另外联网安装 CPU 训练组件。'
+        exit ;;
+    ''|--replay|--training|--path) ;;
+    *) echo '未知参数。请查看 bash scripts/setup-python --help。' >&2; exit 2 ;;
+esac
+if [[ $# -gt 1 || $(uname -s) != Linux || $(uname -m) != x86_64 ]]; then
+    echo '此预编译 Python 运行时适用于 x86_64 Linux。' >&2
+    exit 1
+fi
+
+# 版本取决于内容。复制或移动资源包后可以继续使用已经通过验证的缓存。
+cd -- "$root"
+cache_key=$(sha256sum python/runtime.sha256 python/training-wheels.txt scripts/setup-python | sha256sum)
+cache_root=${XDG_CACHE_HOME:-${HOME:?}/.cache}/mujoco-zh-cn
+prefix="$cache_root/python-${cache_key:0:16}"
+python="$prefix/python/bin/python3"
+umask 077
+mkdir -p -- "$cache_root"
+if [[ ! -f "$prefix/.ready" || ( $mode == --training && ! -f "$prefix/training/.ready" ) ]]; then
+    # 等待同一用户的其他安装进程。使用临时目录，在所有检验通过后整目录换入。
+    exec 9>"$prefix.lock"
+    flock 9
+    staging=''
+    cleanup() {
+        if [[ -n "$staging" && -d "$staging" ]]; then
+            find "$staging" -depth -delete
+        fi
+    }
+    trap cleanup EXIT
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+    unset PYTHONPATH PYTHONHOME
+    export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+    if [[ ! -f "$prefix/.ready" ]]; then
+        echo '首次使用，正在校验并离线展开 Python 运行环境…' >&2
+        sha256sum --quiet --check python/runtime.sha256
+        staging=$(mktemp -d "$cache_root/.python-base.XXXXXXXX")
+        archives=(python/runtime/cpython-*.tar.gz)
+        tar -xzf "${archives[0]}" -C "$staging"
+        base_python="$staging/python/bin/python3"
+        site="$staging/python/lib/python3.12/site-packages"
+        "$base_python" -m pip --isolated install --disable-pip-version-check --no-cache-dir \
+            --no-index --no-deps --no-compile --target "$site" python/wheels/*.whl >&2
+        native=runtime/linux-x86_64
+        cp python/overlay/* "$site/mujoco/"
+        cp "$native/lib/libmujoco.so.3.9.0" "$site/mujoco/"
+        cp "$native/bin/mujoco_plugin/"*.so "$site/mujoco/plugin/"
+        "$base_python" -m pip --isolated check >&2
+        "$base_python" -c 'import gymnasium, mujoco.viewer; assert mujoco.__version__ == "3.9.0"'
+        touch "$staging/.ready"
+        mv -T -- "$staging" "$prefix"
+        staging=''
+    fi
+    if [[ $mode == --training && ! -f "$prefix/training/.ready" ]]; then
+        echo '正在下载可选的 CPU PyTorch 和 Stable-Baselines3 训练依赖…' >&2
+        staging=$(mktemp -d "$cache_root/.python-training.XXXXXXXX")
+        mkdir -p "$staging/wheels" "$staging/site"
+        while read -r digest name url; do
+            [[ $digest != "#" ]] || continue
+            echo "下载 $name" >&2
+            curl --fail --location --silent --show-error --retry 3 --retry-all-errors "$url" -o "$staging/wheels/$name"
+            printf '%s  %s\n' "$digest" "$staging/wheels/$name" | sha256sum --quiet --check
+        done < python/training-wheels.txt
+        "$python" -m pip --isolated install --disable-pip-version-check --no-index --no-cache-dir \
+            --no-deps --no-compile --target "$staging/site" "$staging/wheels/"*.whl >&2
+        PYTHONPATH="$staging/site" "$python" -m pip --isolated check >&2
+        PYTHONPATH="$staging/site" "$python" -c 'import stable_baselines3, torch; assert torch.version.cuda is None'
+        touch "$staging/site/.ready"
+        mv -T -- "$staging/site" "$prefix/training"
+    fi
+fi
+if [[ $mode == --path ]]; then
+    printf '%s\n' "$prefix"
+else
+    printf '中文 Python 运行环境已就绪：%s\n' "$prefix"
+fi
