@@ -1,0 +1,9 @@
+*.sh text eol=lf
+scripts/* text eol=lf
+*.deb binary
+*.whl binary
+*.zip binary
+*.gz binary
+*.stl binary
+*.ttc binary
+*.so binary

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
+stage=$(mktemp -d)
+trap 'rm -r -- "$stage"' EXIT
+scene="$root/examples/arm/scene.xml"
+tool=(bash "$root/scripts/mujoco")
+"${tool[@]}" dependencies "$scene" > "$stage/dependencies.txt"
+grep -q 'carriage_frame.stl' "$stage/dependencies.txt"
+"${tool[@]}" compile "$scene" "$stage/arm.mjb" > "$stage/compile.txt"
+test -s "$stage/arm.mjb"
+"${tool[@]}" testspeed "$stage/arm.mjb" 100 1 0 0.1 0 > "$stage/speed.txt"
+grep -q '每秒步数' "$stage/speed.txt"
+echo '<mujoco><worldbody><geom size="-1"/></worldbody></mujoco>' > "$stage/bad.xml"
+if "${tool[@]}" compile "$stage/bad.xml" > "$stage/error.txt" 2>&1; then
+  echo '无效模型意外编译成功。' >&2
+  exit 1
+fi
+grep -q '正数' "$stage/error.txt"
+echo '通过：资源依赖可读，机械臂成功编译，MJB 回读后完成 100 步仿真，无效模型返回中文诊断。'

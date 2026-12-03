@@ -1,0 +1,13 @@
+MuJoCo 简体中文社区资源包
+
+本资源包基于 Google DeepMind 的 MuJoCo 3.9.0。
+上游项目 https://github.com/google-deepmind/mujoco
+原始源代码的版权声明和 Apache License 2.0 见 source/mujoco/。
+
+本发行版修改了桌面模拟器、经典渲染器、引擎提示、插件、命令行工具和 Python
+查看器，加入了简体中文显示、中文交互和中文诊断。源码差异位于 source/changes/。
+新增便携启动器、教学和自检脚本，以及随包分享的单臂插销示例，按根目录
+LICENSE 中的 Apache License 2.0 提供。第三方组件、字体和随附工具各自适用
+其原许可，版权及许可文件见 licenses/、source/third_party/ 和 source/toolchain/。
+
+MuJoCo is a project of Google DeepMind. This community localization is independently maintained.

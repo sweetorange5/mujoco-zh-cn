@@ -1,0 +1,16 @@
+.uuid
+__pycache__/
+*.py[cod]
+.venv/
+/.cache/
+/build/
+/dist/
+/outputs/
+/source/build/
+/examples/arm/runs/evaluation/
+/examples/arm/runs/mujoco-demo.*/
+/screenshot.png
+/MJDATA.TXT
+/MJMODEL.TXT
+/mjmodel.xml
+/mjmodel.mjb
