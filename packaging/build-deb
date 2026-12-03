@@ -20,6 +20,10 @@ work=$(mktemp -d -- "$output/.deb.XXXXXXXX")
 trap 'rm -r -- "$work"' EXIT
 mkdir -m 0755 -- "$work/tree"
 cp -a -- "$payload/." "$work/tree/"
+# Fontconfig 2.13 otherwise creates an unowned .uuid when run by root.
+# UUIDv5 of the project's runtime/fonts URL identifies this installed directory.
+printf '%s' bf451f29-1715-55b1-8dd1-5bf567013d7a > "$work/tree/opt/mujoco-zh-cn/runtime/fonts/.uuid"
+chmod 0644 "$work/tree/opt/mujoco-zh-cn/runtime/fonts/.uuid"
 mkdir -m 0755 -- "$work/tree/DEBIAN"
 install -m 0644 -- "$packaging/deb/control" "$work/tree/DEBIAN/control"
 size=$(du -sk --apparent-size -- "$work/tree" | cut -f1)
