@@ -1,0 +1,58 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+usage() {
+    cat <<'EOF'
+用法：bash start.sh [模型文件]
+      bash scripts/mujoco 程序 [参数...]
+      bash scripts/mujoco --check
+
+simulate      中文桌面模拟器，支持拖入模型
+basic         基础查看器
+compile       模型编译、格式转换和文本导出
+dependencies  列出 MJCF 模型的资源依赖
+record        生成 RGB 原始视频帧
+testspeed     仿真性能测试
+--check       加载示例模型并执行 50 个物理步，无需图形桌面
+EOF
+}
+
+case "${1:-}" in
+    ''|-h|--help) usage; exit 0 ;;
+    simulate|basic|compile|dependencies|record|testspeed|--check) program=$1; shift ;;
+    *) usage >&2; exit 2 ;;
+esac
+
+if [ "$(uname -s)" != Linux ] || [ "$(uname -m)" != x86_64 ]; then
+    echo '此预编译版本适用于 x86_64 Linux。其他平台请参阅项目的源码构建说明。' >&2
+    exit 1
+fi
+if [ -r /proc/cpuinfo ] && ! grep -Eq '^flags[[:space:]]*:.*[[:space:]]avx([[:space:]]|$)' /proc/cpuinfo; then
+    echo '此预编译版本需要 CPU 支持 AVX。可从源码构建并关闭 MUJOCO_ENABLE_AVX 和 MUJOCO_ENABLE_AVX_INTRINSICS。' >&2
+    exit 1
+fi
+
+bin="$root/runtime/linux-x86_64/bin"
+# Fontconfig 2.13 resolves an ordinary relative <dir> against the caller's
+# working directory. Its XDG prefix locates the bundled fonts on 2.13 and up.
+export XDG_DATA_HOME="$root/runtime"
+export FONTCONFIG_FILE="$root/runtime/fonts/fonts.conf"
+if [ "$program" = --check ]; then
+    program=testspeed
+    set -- "$root/examples/arm/scene.xml" 50 1 0 0.1 0
+    echo '检查示例模型和 MuJoCo 引擎，下面将执行 50 步仿真。'
+fi
+
+# 部分 ZIP 解压工具丢弃 Unix 执行位。只恢复本次调用所需的可执行文件。
+if [ ! -x "$bin/$program" ] && ! chmod u+x -- "$bin/$program"; then
+    echo '无法设置执行权限。请将完整资源包解压至可写且允许执行程序的 Linux 文件系统。' >&2
+    exit 1
+fi
+case "$program:$#" in
+    simulate:*|basic:1|record:4|record:5)
+        if [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; then
+            echo '需要可用的图形会话。请在 Linux 桌面运行，或在虚拟 X11 显示器下启动。' >&2
+            exit 1
+        fi ;;
+esac
+exec "$bin/$program" "$@"

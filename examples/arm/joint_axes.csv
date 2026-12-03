@@ -1,0 +1,7 @@
+joint,type,parent,cad_x_m,cad_y_m,cad_z_m,axis_x,axis_y,axis_z,source
+slide_z,slide,fixed_base,0.3145000000,0.1681700000,0.4404306872,0,0,1,Vertical guide direction; selected reference origin
+base_pitch,hinge,carriage,0.3145000000,0.1681700000,0.4404306872,1,0,0,"MG8010 output, RU42 bearing and upper support are coaxial"
+shoulder_yaw,hinge,pitch_bracket,0.3145000000,0.2286700000,0.4404306872,0,0,1,Inboard DM4340 unit and L2CNC inboard bore are coaxial
+elbow_yaw,hinge,upper_arm,0.5498844695,0.3504039374,0.4404306872,0,0,1,Outboard DM4340 unit and both main arm plates are coaxial
+wrist_yaw,hinge,forearm,0.3497998382,0.5002910292,0.4404306872,0,0,1,Vertical 4310 motor and L4 end bore are coaxial
+tool_roll,hinge,wrist_yoke,0.3238034990,0.5002910292,0.4339306872,1,0,0,Horizontal 4310 motor and its carrier bore are coaxial

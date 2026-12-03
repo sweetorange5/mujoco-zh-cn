@@ -16,7 +16,7 @@ bash source/build-linux.sh "$PWD/build"
 ./build/install/bin/simulate examples/arm/scene.xml
 ```
 
-构建会将编译器解压到构建目录，CMake 从包内读取依赖。可用 `JOBS=2 bash source/build-linux.sh "$PWD/build"` 限制并行度。使用其他 Linux 发行版时，可将 `LLVM_ROOT` 指向包含 Clang、libc++、libc++abi 和 libunwind 静态开发库的兼容工具链。
+构建会将编译器解压到构建目录，CMake 从包内读取依赖。可用 `JOBS=2 bash source/build-linux.sh "$PWD/build"` 限制并行度。对缺少 AVX 的 x86_64 CPU，使用 `MUJOCO_WITHOUT_AVX=1 bash source/build-linux.sh "$PWD/build-noavx"` 构建桌面版，然后运行 `./build-noavx/install/bin/simulate examples/arm/scene.xml`。使用其他 Linux 发行版时，可将 `LLVM_ROOT` 指向包含 Clang、libc++、libc++abi 和 libunwind 静态开发库的兼容工具链。
 
 ## Python 原生查看器
 

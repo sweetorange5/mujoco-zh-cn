@@ -1,0 +1,47 @@
+#!/bin/sh
+# 将当前资源包登记到本用户的应用菜单，无需管理员权限。
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+python3 - "$root" <<'PY'
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+root = Path(sys.argv[1])
+data = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+app = data / "applications" / "mujoco-zh-cn.desktop"
+
+
+def desktop_value(value):
+    return str(value).replace("\\", "\\\\").replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
+
+
+def exec_argument(value):
+    # Exec undergoes desktop-string unescaping, then argument parsing.
+    argument = str(value).replace("%", "%%")
+    for char in ('\\', '"', '`', '$'):
+        argument = argument.replace(char, '\\' + char)
+    return desktop_value('"' + argument + '"')
+
+
+entry = "\n".join((
+    "[Desktop Entry]",
+    "Type=Application",
+    "Name=MuJoCo 简体中文模拟器",
+    "Comment=打开六轴机械臂或拖入自己的模型",
+    "Exec=/bin/sh " + exec_argument(root / "start.sh"),
+    "Icon=" + desktop_value(root / "examples/arm/preview.png"),
+    "Path=" + desktop_value(Path.home()),
+    "Terminal=false",
+    "Categories=Science;",
+    "",
+))
+app.parent.mkdir(parents=True, exist_ok=True)
+with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=app.parent, delete=False) as output:
+    output.write(entry)
+os.chmod(output.name, 0o644)
+os.replace(output.name, app)
+print("已添加“MuJoCo 简体中文模拟器”到应用菜单。")
+print("移动资源包后请再次运行本命令。移除菜单项可删除文件", app)
+PY

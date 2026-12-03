@@ -1,0 +1,217 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="cad_single_arm_horizontal_pin_v3">
+  <!-- CAD neutral geometry in metres. Motion grouping and dynamics are simulation assumptions. -->
+  <compiler angle="radian" meshdir="meshes" inertiafromgeom="false" discardvisual="false" />
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81" />
+  <visual>
+    <global offwidth="1536" offheight="1100" azimuth="135" elevation="-31" />
+    <headlight ambient="0.39 0.39 0.39" diffuse="0.68 0.68 0.68" />
+    <quality shadowsize="2048" offsamples="4" />
+  </visual>
+  <default>
+    <default class="cad_visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="2" />
+    </default>
+    <default class="arm_collision">
+      <geom contype="2" conaffinity="4" group="3" rgba="0.25 0.57 0.85 0.18" friction="0.45 0.008 0.001" />
+    </default>
+    <default class="fixture_collision">
+      <geom contype="4" conaffinity="2" group="0" rgba="0.25 0.41 0.52 1" friction="0.45 0.008 0.001" solref="0.008 1" solimp="0.95 0.99 0.001" />
+    </default>
+  </default>
+  <custom>
+    <!-- 中文界面显示名称；对象标识仍供 MJCF 和控制程序使用。 -->
+    <text name="ui.zh_CN.world" data="世界"/>
+    <text name="ui.zh_CN.cad_single_arm_horizontal_pin_v3" data="单臂机械臂水平插销"/>
+    <text name="ui.zh_CN.carriage_frame" data="滑台框架"/>
+    <text name="ui.zh_CN.pitch_drive" data="俯仰驱动"/>
+    <text name="ui.zh_CN.pitch_frame" data="俯仰框架"/>
+    <text name="ui.zh_CN.shoulder_drive" data="肩部驱动"/>
+    <text name="ui.zh_CN.upper_arm" data="上臂"/>
+    <text name="ui.zh_CN.elbow_drive" data="肘部驱动"/>
+    <text name="ui.zh_CN.forearm" data="前臂"/>
+    <text name="ui.zh_CN.wrist_yaw_drive" data="腕部偏航驱动"/>
+    <text name="ui.zh_CN.wrist_yoke" data="腕部支架"/>
+    <text name="ui.zh_CN.terminal_drive" data="末端驱动"/>
+    <text name="ui.zh_CN.overview" data="全景"/>
+    <text name="ui.zh_CN.wrist_detail" data="腕部特写"/>
+    <text name="ui.zh_CN.floor" data="地面"/>
+    <text name="ui.zh_CN.fixed_base" data="固定底座"/>
+    <text name="ui.zh_CN.base_pad" data="底座垫板"/>
+    <text name="ui.zh_CN.z_column" data="升降立柱"/>
+    <text name="ui.zh_CN.z_rail_0" data="升降导轨 0"/>
+    <text name="ui.zh_CN.z_rail_2" data="升降导轨 2"/>
+    <text name="ui.zh_CN.column_top" data="立柱顶板"/>
+    <text name="ui.zh_CN.carriage" data="升降滑台"/>
+    <text name="ui.zh_CN.slide_z" data="垂直升降"/>
+    <text name="ui.zh_CN.pitch_bracket" data="俯仰支架"/>
+    <text name="ui.zh_CN.base_pitch" data="基座俯仰"/>
+    <text name="ui.zh_CN.shoulder_yaw" data="肩部偏航"/>
+    <text name="ui.zh_CN.elbow_yaw" data="肘部偏航"/>
+    <text name="ui.zh_CN.wrist_yaw" data="腕部偏航"/>
+    <text name="ui.zh_CN.wrist_proxy" data="腕部碰撞体"/>
+    <text name="ui.zh_CN.test_tool" data="插销工具"/>
+    <text name="ui.zh_CN.tool_roll" data="工具滚转"/>
+    <text name="ui.zh_CN.neutral_output_shaft" data="输出轴"/>
+    <text name="ui.zh_CN.pin_mount" data="插销座"/>
+    <text name="ui.zh_CN.test_pin" data="测试插销"/>
+    <text name="ui.zh_CN.peg_tip" data="插销尖端"/>
+    <text name="ui.zh_CN.pin_carrier_flange" data="插销支座法兰"/>
+    <text name="ui.zh_CN.test_fixture" data="插孔夹具"/>
+    <text name="ui.zh_CN.hole_entry" data="插孔入口"/>
+    <text name="ui.zh_CN.hole_target" data="插孔目标"/>
+    <text name="ui.zh_CN.fixture_backplate" data="夹具背板"/>
+    <text name="ui.zh_CN.fixture_pedestal" data="夹具底座"/>
+    <text name="ui.zh_CN.fixture_post" data="夹具支柱"/>
+    <text name="ui.zh_CN.fixture_foot" data="夹具底脚"/>
+    <text name="ui.zh_CN.z_target" data="升降目标"/>
+    <text name="ui.zh_CN.base_pitch_target" data="基座俯仰目标"/>
+    <text name="ui.zh_CN.shoulder_target" data="肩部偏航目标"/>
+    <text name="ui.zh_CN.elbow_target" data="肘部偏航目标"/>
+    <text name="ui.zh_CN.wrist_yaw_target" data="腕部偏航目标"/>
+    <text name="ui.zh_CN.tool_roll_target" data="工具滚转目标"/>
+    <text name="ui.zh_CN.home" data="初始位姿"/>
+    <text name="ui.zh_CN.carriage_frame_visual" data="滑台框架外观"/>
+    <text name="ui.zh_CN.pitch_drive_visual" data="俯仰驱动外观"/>
+    <text name="ui.zh_CN.pitch_frame_visual" data="俯仰框架外观"/>
+    <text name="ui.zh_CN.shoulder_drive_visual" data="肩部驱动外观"/>
+    <text name="ui.zh_CN.upper_arm_visual" data="上臂外观"/>
+    <text name="ui.zh_CN.elbow_drive_visual" data="肘部驱动外观"/>
+    <text name="ui.zh_CN.upper_arm_proxy" data="上臂碰撞体"/>
+    <text name="ui.zh_CN.forearm_visual" data="前臂外观"/>
+    <text name="ui.zh_CN.wrist_yaw_drive_visual" data="腕部偏航驱动外观"/>
+    <text name="ui.zh_CN.forearm_proxy" data="前臂碰撞体"/>
+    <text name="ui.zh_CN.wrist_yoke_visual" data="腕部支架外观"/>
+    <text name="ui.zh_CN.terminal_drive_visual" data="末端驱动外观"/>
+    <text name="ui.zh_CN.hole_wall_00" data="孔壁 00"/>
+    <text name="ui.zh_CN.hole_wall_01" data="孔壁 01"/>
+    <text name="ui.zh_CN.hole_wall_02" data="孔壁 02"/>
+    <text name="ui.zh_CN.hole_wall_03" data="孔壁 03"/>
+    <text name="ui.zh_CN.hole_wall_04" data="孔壁 04"/>
+    <text name="ui.zh_CN.hole_wall_05" data="孔壁 05"/>
+    <text name="ui.zh_CN.hole_wall_06" data="孔壁 06"/>
+    <text name="ui.zh_CN.hole_wall_07" data="孔壁 07"/>
+    <text name="ui.zh_CN.hole_wall_08" data="孔壁 08"/>
+    <text name="ui.zh_CN.hole_wall_09" data="孔壁 09"/>
+    <text name="ui.zh_CN.hole_wall_10" data="孔壁 10"/>
+    <text name="ui.zh_CN.hole_wall_11" data="孔壁 11"/>
+    <text name="ui.zh_CN.hole_wall_12" data="孔壁 12"/>
+    <text name="ui.zh_CN.hole_wall_13" data="孔壁 13"/>
+    <text name="ui.zh_CN.hole_wall_14" data="孔壁 14"/>
+    <text name="ui.zh_CN.hole_wall_15" data="孔壁 15"/>
+    <text name="ui.zh_CN.hole_wall_16" data="孔壁 16"/>
+    <text name="ui.zh_CN.hole_wall_17" data="孔壁 17"/>
+    <text name="ui.zh_CN.hole_wall_18" data="孔壁 18"/>
+    <text name="ui.zh_CN.hole_wall_19" data="孔壁 19"/>
+  </custom>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.24 0.30 0.36" rgb2="0.50 0.56 0.61" width="512" height="3072" />
+    <mesh name="carriage_frame" file="carriage_frame.stl" />
+    <mesh name="pitch_drive" file="pitch_drive.stl" />
+    <mesh name="pitch_frame" file="pitch_frame.stl" />
+    <mesh name="shoulder_drive" file="shoulder_drive.stl" />
+    <mesh name="upper_arm" file="upper_arm.stl" />
+    <mesh name="elbow_drive" file="elbow_drive.stl" />
+    <mesh name="forearm" file="forearm.stl" />
+    <mesh name="wrist_yaw_drive" file="wrist_yaw_drive.stl" />
+    <mesh name="wrist_yoke" file="wrist_yoke.stl" />
+    <mesh name="terminal_drive" file="terminal_drive.stl" />
+  </asset>
+  <worldbody>
+    <light pos="0.3 -0.2 1" dir="0 0 -1" directional="true" diffuse="0.78 0.79 0.81" castshadow="false" />
+    <camera name="overview" pos="0.69 0.92 0.76" xyaxes="-0.7507135169 0.6606278949 0 -0.3013002899 -0.342386693 0.8899379123" fovy="36" />
+    <camera name="wrist_detail" pos="0.37 0.74 0.55" xyaxes="-0.6952251158 0.7187920689 0 -0.2063140488 -0.1995496538 0.957921943" fovy="26" />
+    <geom name="floor" type="plane" size="2 2 0.05" contype="4" conaffinity="2" rgba="0.30 0.33 0.36 1" />
+    <body name="fixed_base">
+      <geom name="base_pad" type="box" pos="0 -0.107 0.010" size="0.095 0.084 0.010" contype="0" conaffinity="0" rgba="0.21 0.25 0.28 1" />
+      <geom name="z_column" type="box" pos="0 -0.106 0.251" size="0.072 0.028 0.240" contype="0" conaffinity="0" rgba="0.22 0.26 0.29 1" />
+      <geom name="z_rail_0" type="box" pos="-0.0245 -0.0735 0.31" size="0.007 0.006 0.190" contype="0" conaffinity="0" rgba="0.63 0.68 0.71 1" />
+      <geom name="z_rail_2" type="box" pos="0.0245 -0.0735 0.31" size="0.007 0.006 0.190" contype="0" conaffinity="0" rgba="0.63 0.68 0.71 1" />
+      <geom name="column_top" type="box" pos="0 -0.101 0.495" size="0.078 0.041 0.009" contype="0" conaffinity="0" rgba="0.24 0.29 0.32 1" />
+      <!-- One simplified linear slide. Five hinges follow the CAD-measured neutral axes. -->
+      <body name="carriage" pos="0 0 0.38" gravcomp="1">
+        <joint name="slide_z" type="slide" axis="0 0 1" range="-0.10 0.085" damping="14" armature="0.024" />
+        <inertial pos="0 -0.018 0" mass="1.9" diaginertia="0.006 0.006 0.004" />
+        <geom name="carriage_frame_visual" mesh="carriage_frame" rgba="0.68 0.72 0.75 1" class="cad_visual" />
+        <geom name="pitch_drive_visual" mesh="pitch_drive" rgba="0.26 0.31 0.36 1" class="cad_visual" />
+        <body name="pitch_bracket" pos="0 0 0" gravcomp="1">
+          <joint name="base_pitch" type="hinge" axis="1 0 0" range="-0.65 0.65" damping="1.9" armature="0.012" />
+          <inertial pos="0 0.035 0" mass="0.79" diaginertia="0.0045 0.005 0.006" />
+          <geom name="pitch_frame_visual" mesh="pitch_frame" rgba="0.68 0.72 0.75 1" class="cad_visual" />
+          <geom name="shoulder_drive_visual" mesh="shoulder_drive" rgba="0.26 0.31 0.36 1" class="cad_visual" />
+          <body name="upper_arm" pos="0 0.0605 0" gravcomp="1">
+            <joint name="shoulder_yaw" type="hinge" axis="0 0 1" range="-1.30 1.30" damping="1.1" armature="0.008" />
+            <inertial pos="0.117692235 0.060866969 0" mass="0.86" diaginertia="0.0045 0.008 0.011" />
+            <geom name="upper_arm_visual" mesh="upper_arm" rgba="0.78 0.81 0.83 1" class="cad_visual" />
+            <geom name="elbow_drive_visual" mesh="elbow_drive" rgba="0.26 0.31 0.36 1" class="cad_visual" />
+            <geom name="upper_arm_proxy" type="capsule" fromto="0.035 0.018 0.035 0.23538447 0.121733937 0.035" size="0.022" class="arm_collision" />
+            <body name="forearm" pos="0.23538447 0.121733937 0" gravcomp="1">
+              <joint name="elbow_yaw" type="hinge" axis="0 0 1" range="-1.15 1.15" damping="0.8" armature="0.006" />
+              <inertial pos="-0.100042316 0.074943546 0" mass="0.68" diaginertia="0.0035 0.005 0.007" />
+              <geom name="forearm_visual" mesh="forearm" rgba="0.78 0.81 0.83 1" class="cad_visual" />
+              <geom name="wrist_yaw_drive_visual" mesh="wrist_yaw_drive" rgba="0.26 0.31 0.36 1" class="cad_visual" />
+              <geom name="forearm_proxy" type="capsule" fromto="0 0 0.039 -0.200084631 0.149887092 0.039" size="0.025" class="arm_collision" />
+              <body name="wrist_yoke" pos="-0.200084631 0.149887092 0" gravcomp="1">
+                <joint name="wrist_yaw" type="hinge" axis="0 0 1" range="-1.40 1.40" damping="0.5" armature="0.004" />
+                <inertial pos="0 0 0" mass="0.4" diaginertia="0.001 0.0012 0.0014" />
+                <geom name="wrist_yoke_visual" mesh="wrist_yoke" rgba="0.68 0.72 0.75 1" class="cad_visual" />
+                <geom name="terminal_drive_visual" mesh="terminal_drive" rgba="0.26 0.31 0.36 1" class="cad_visual" />
+                <geom name="wrist_proxy" type="box" pos="0 0 -0.001" size="0.023 0.041 0.027" class="arm_collision" />
+                <body name="test_tool" pos="-0.025996339 0 -0.0065" gravcomp="1">
+                  <joint name="tool_roll" type="hinge" axis="1 0 0" range="-1.35 1.35" damping="0.23" armature="0.003" />
+                  <inertial pos="-0.038 0 0" mass="0.18" diaginertia="0.00005 0.00023 0.00023" />
+                  <geom name="neutral_output_shaft" type="cylinder" fromto="0.005 0 0 -0.01 0 0" size="0.014" rgba="0.46 0.52 0.56 1" group="0" class="arm_collision" />
+                  <geom name="pin_mount" type="cylinder" size="0.016" rgba="0.14 0.44 0.64 1" group="0" class="arm_collision" fromto="-0.009 0 0 -0.036 0 0" />
+                  <geom name="test_pin" type="cylinder" size="0.01" rgba="0.21 0.72 0.92 1" group="0" class="arm_collision" fromto="-0.034 0 0 -0.116 0 0" />
+                  <site name="peg_tip" pos="-0.116 0 0" quat="0.7071067812 0 -0.7071067812 0" size="0.002" rgba="0.15 0.80 1 1" />
+                  <geom name="pin_carrier_flange" type="cylinder" fromto="-0.005 0 0 -0.012 0 0" size="0.021" rgba="0.15 0.34 0.49 1" group="0" class="arm_collision" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <!-- The test fixture uses a ring of convex contact segments, leaving an open central bore. -->
+    <body name="test_fixture" pos="-0.1326965 0.332121029 0.3735" quat="0.7071067812 0 0.7071067812 0">
+      <site name="hole_entry" quat="0 1 0 0" size="0.0025" rgba="1 0.62 0.22 1" />
+      <site name="hole_target" pos="0 0 -0.022" quat="0 1 0 0" size="0.002" rgba="1 0.42 0.2 1" />
+      <geom name="fixture_backplate" type="cylinder" pos="0 0 -0.047" size="0.032 0.005" class="fixture_collision" />
+      <geom name="hole_wall_00" type="box" pos="0.0255 0 -0.021" euler="0 0 0" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_01" type="box" pos="0.024251941 0.007879933 -0.021" euler="0 0 0.314159265" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_02" type="box" pos="0.020629933 0.014988524 -0.021" euler="0 0 0.628318531" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_03" type="box" pos="0.014988524 0.020629933 -0.021" euler="0 0 0.942477796" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_04" type="box" pos="0.007879933 0.024251941 -0.021" euler="0 0 1.256637061" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_05" type="box" pos="0 0.0255 -0.021" euler="0 0 1.570796327" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_06" type="box" pos="-0.007879933 0.024251941 -0.021" euler="0 0 1.884955592" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_07" type="box" pos="-0.014988524 0.020629933 -0.021" euler="0 0 2.199114858" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_08" type="box" pos="-0.020629933 0.014988524 -0.021" euler="0 0 2.513274123" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_09" type="box" pos="-0.024251941 0.007879933 -0.021" euler="0 0 2.827433388" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_10" type="box" pos="-0.0255 0 -0.021" euler="0 0 3.141592654" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_11" type="box" pos="-0.024251941 -0.007879933 -0.021" euler="0 0 3.455751919" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_12" type="box" pos="-0.020629933 -0.014988524 -0.021" euler="0 0 3.769911184" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_13" type="box" pos="-0.014988524 -0.020629933 -0.021" euler="0 0 4.08407045" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_14" type="box" pos="-0.007879933 -0.024251941 -0.021" euler="0 0 4.398229715" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_15" type="box" pos="0 -0.0255 -0.021" euler="0 0 4.71238898" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_16" type="box" pos="0.007879933 -0.024251941 -0.021" euler="0 0 5.026548246" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_17" type="box" pos="0.014988524 -0.020629933 -0.021" euler="0 0 5.340707511" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_18" type="box" pos="0.020629933 -0.014988524 -0.021" euler="0 0 5.654866776" size="0.014 0.007 0.021" class="fixture_collision" />
+      <geom name="hole_wall_19" type="box" pos="0.024251941 -0.007879933 -0.021" euler="0 0 5.969026042" size="0.014 0.007 0.021" class="fixture_collision" />
+    </body>
+    <body name="fixture_pedestal">
+      <geom name="fixture_post" type="box" pos="-0.1846965 0.332121029 0.17275" size="0.025 0.031 0.17275" class="fixture_collision" rgba="0.23 0.37 0.46 1" />
+      <geom name="fixture_foot" type="box" pos="-0.1846965 0.332121029 0.009" size="0.064 0.060 0.009" class="fixture_collision" rgba="0.19 0.28 0.33 1" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="z_target" joint="slide_z" kp="5600" kv="102" ctrlrange="-0.10 0.085" forcerange="-130 130" ctrllimited="true" forcelimited="true" />
+    <position name="base_pitch_target" joint="base_pitch" kp="100" kv="8" ctrlrange="-0.65 0.65" forcerange="-21 21" ctrllimited="true" forcelimited="true" />
+    <position name="shoulder_target" joint="shoulder_yaw" kp="70" kv="6" ctrlrange="-1.30 1.30" forcerange="-17 17" ctrllimited="true" forcelimited="true" />
+    <position name="elbow_target" joint="elbow_yaw" kp="62" kv="5" ctrlrange="-1.15 1.15" forcerange="-14 14" ctrllimited="true" forcelimited="true" />
+    <position name="wrist_yaw_target" joint="wrist_yaw" kp="38" kv="3" ctrlrange="-1.40 1.40" forcerange="-7 7" ctrllimited="true" forcelimited="true" />
+    <position name="tool_roll_target" joint="tool_roll" kp="28" kv="2" ctrlrange="-1.35 1.35" forcerange="-5 5" ctrllimited="true" forcelimited="true" />
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0 0 0 0 0" ctrl="0 0 0 0 0 0" />
+  </keyframe>
+</mujoco>
