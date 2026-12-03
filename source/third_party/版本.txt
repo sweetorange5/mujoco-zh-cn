@@ -1,0 +1,7 @@
+原始版本以 MuJoCo 3.9.0 的 cmake/MujocoDependencies.cmake、simulate/cmake/SimulateDependencies.cmake 和 Python 绑定的 CMake 锁定值为准。
+GLFW 对应 7b6aead9fb88b3623e3b3725ebb42670cbe4c579。
+LodePNG 对应 17d08dd26cac4d63f43af217ebd70318bfb8189c，附中文错误说明。
+pybind11 对应 c7fb32eea8c92bebeea9f0735041a72aa20c75f5。
+Abseil 对应 255c84dadd029fd8ad25c5efb5933e47beaa00c7。
+libccd 与 qhull 含上游 MuJoCo CMake 所用的兼容补丁。
+工具链来自 apt.llvm.org 的 jammy LLVM 20 仓库。七个软件包已按签名索引中的 SHA-256 核对。

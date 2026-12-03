@@ -1,0 +1,95 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Codename: llvm-toolchain-jammy-20
+Date: Mon, 23 Feb 2026 14:27:33 UTC
+Architectures: amd64 i386 s390x arm64
+Components: main
+MD5Sum:
+ ac7a115d9fb20ec706f9e1b6d7b21100 68738 main/binary-amd64/Packages
+ 618b81a5a067da8a458090a48ee0dea6 13122 main/binary-amd64/Packages.gz
+ 063287201b2354699acfe229a752201d 36 main/binary-amd64/Release
+ d41d8cd98f00b204e9800998ecf8427e 0 main/debian-installer/binary-amd64/Packages
+ 7029066c27ac6f5ef18d660d5741979a 20 main/debian-installer/binary-amd64/Packages.gz
+ 0bee722fb4c4f45e9f485eda5a78d5eb 12041 main/binary-i386/Packages
+ 6c989a8301ed05e69414d22bd949d43a 3073 main/binary-i386/Packages.gz
+ 5e77d15a7c8b516e15488780beb4ad24 35 main/binary-i386/Release
+ d41d8cd98f00b204e9800998ecf8427e 0 main/debian-installer/binary-i386/Packages
+ 7029066c27ac6f5ef18d660d5741979a 20 main/debian-installer/binary-i386/Packages.gz
+ 2984fcd14d666e801216b75a70d9619a 57376 main/binary-s390x/Packages
+ c1a46e2e6dba7b52013cba726f6a95e2 10905 main/binary-s390x/Packages.gz
+ 74caf93adbcd9adc7f2d00960fd75a78 36 main/binary-s390x/Release
+ d41d8cd98f00b204e9800998ecf8427e 0 main/debian-installer/binary-s390x/Packages
+ 7029066c27ac6f5ef18d660d5741979a 20 main/debian-installer/binary-s390x/Packages.gz
+ e9a12b7cee3932c5484dadf7aae461dc 68672 main/binary-arm64/Packages
+ 08c1bd7b17ed24290da15cc76fde1ec0 13134 main/binary-arm64/Packages.gz
+ e89c28b1abf5bb6bbd1e9a3ebe9fe004 36 main/binary-arm64/Release
+ d41d8cd98f00b204e9800998ecf8427e 0 main/debian-installer/binary-arm64/Packages
+ 7029066c27ac6f5ef18d660d5741979a 20 main/debian-installer/binary-arm64/Packages.gz
+ 244dcaa1768dd260f59ed299e129729a 8293 main/source/Sources
+ e3ac7ce91c1fa4207c734f5c741f966c 2100 main/source/Sources.gz
+ 92f9b0ec8b2656847b612632542f1735 37 main/source/Release
+SHA1:
+ 8aa56e995023fcab3cd07becde03441977c282a8 68738 main/binary-amd64/Packages
+ 21d890a2f8851427afd940d3c1ac37b759a97470 13122 main/binary-amd64/Packages.gz
+ f9082edea14092794f38390390e06abf8a922f7d 36 main/binary-amd64/Release
+ da39a3ee5e6b4b0d3255bfef95601890afd80709 0 main/debian-installer/binary-amd64/Packages
+ 46c6643f07aa7f6bfe7118de926b86defc5087c4 20 main/debian-installer/binary-amd64/Packages.gz
+ 6a56bde7d422e7876efc6855b221f6c1e1348532 12041 main/binary-i386/Packages
+ e17a3897070c6bbe332ebf845405f7dfb2a82105 3073 main/binary-i386/Packages.gz
+ ea0e5aa4a1859481eb8929e40af14736bd50387b 35 main/binary-i386/Release
+ da39a3ee5e6b4b0d3255bfef95601890afd80709 0 main/debian-installer/binary-i386/Packages
+ 46c6643f07aa7f6bfe7118de926b86defc5087c4 20 main/debian-installer/binary-i386/Packages.gz
+ 7fc6ed8d9b574c4b30f4f32547098cca1feeb88c 57376 main/binary-s390x/Packages
+ 15332fca42155f7edd8cf54ca337e0061d9b8424 10905 main/binary-s390x/Packages.gz
+ 021a15411aaaba5192d518dbc2ef6b97e200eabd 36 main/binary-s390x/Release
+ da39a3ee5e6b4b0d3255bfef95601890afd80709 0 main/debian-installer/binary-s390x/Packages
+ 46c6643f07aa7f6bfe7118de926b86defc5087c4 20 main/debian-installer/binary-s390x/Packages.gz
+ 27b756ab783dc5d96ab1a4b3cd578772720e9c94 68672 main/binary-arm64/Packages
+ e44d38793cb6e74ce1829489ecfb1f95f99b5667 13134 main/binary-arm64/Packages.gz
+ 26519fde445e683e74519b33601c3901c8a45e3b 36 main/binary-arm64/Release
+ da39a3ee5e6b4b0d3255bfef95601890afd80709 0 main/debian-installer/binary-arm64/Packages
+ 46c6643f07aa7f6bfe7118de926b86defc5087c4 20 main/debian-installer/binary-arm64/Packages.gz
+ 8a5f06b47085bda54556be0668085b17c53ae124 8293 main/source/Sources
+ a9c60cb53bcf4369c699005c46d39598563e6104 2100 main/source/Sources.gz
+ 6bf4af37ca3d5dec33f6438d83b5c1483de0833a 37 main/source/Release
+SHA256:
+ 8a0e8e25adff657cca9169991c2f4357d45bb12edf6c44491a2bd7c10fda31df 68738 main/binary-amd64/Packages
+ bf911a85e49bac91e80a7934176aff4d54d4a9a708e1681eb668adaabff373d3 13122 main/binary-amd64/Packages.gz
+ f4aafa353a338baedf9e98523c13d7ffeda979ec3cf745f9fad977dd770595c8 36 main/binary-amd64/Release
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/debian-installer/binary-amd64/Packages
+ 59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2 20 main/debian-installer/binary-amd64/Packages.gz
+ a02493beb2920e242118d457b9492fb9213c73115b0bd327667e0895ba880acc 12041 main/binary-i386/Packages
+ 2b9cb8616e4b520d760374deefd559c59dc1bc3e134b5634ac5fe37614b8f285 3073 main/binary-i386/Packages.gz
+ 2ca4451c438b7f4614813919cded632edc7d0318dd7b120d5aa77ec03f055dd6 35 main/binary-i386/Release
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/debian-installer/binary-i386/Packages
+ 59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2 20 main/debian-installer/binary-i386/Packages.gz
+ 66ebfc826dea0bc40a746a50062597a771c093fc6743f3b4f720873601b13b90 57376 main/binary-s390x/Packages
+ aa9cc4e35e3584a71a653b148f0be5d893d813a10b3f15d4a1435dc9ffaad20e 10905 main/binary-s390x/Packages.gz
+ a953ab7d6eb2eec2572b494283ce90d32621357f77f09fe189ebd0d4e06470ef 36 main/binary-s390x/Release
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/debian-installer/binary-s390x/Packages
+ 59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2 20 main/debian-installer/binary-s390x/Packages.gz
+ 2f81e71a5d7e7516055f55df198909dffd8b5917fca4032b38be40375043e1fe 68672 main/binary-arm64/Packages
+ 5a1f2116da4b13b8ff9c600f745b15120567c50709476edfa7603942f4f52527 13134 main/binary-arm64/Packages.gz
+ 1d2a5a16922021225a06cc93f71f6e6008afdf7049fe22e22d7e98be73c59edf 36 main/binary-arm64/Release
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/debian-installer/binary-arm64/Packages
+ 59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2 20 main/debian-installer/binary-arm64/Packages.gz
+ 71133e82e279db6fbecb1ed01ccec9c37462c449f3272e0b3bdabf9106f401d5 8293 main/source/Sources
+ dbb975deb979d513f4b1c033e307a2fcc49e3f111dce5d303837d24044dfe0d0 2100 main/source/Sources.gz
+ 4e2108e8de58972a48b94535ab5f7e553edddf6b18462bf8ba44584b1161a0d9 37 main/source/Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEYITzz4FLV8HPEu/VFc9NGK9PdCEFAmmcY9UACgkQFc9NGK9P
+dCHY7A/+NtZjpAJv0BWfgMmUxdYj0qSTSuxNLWjBO3SaAaJjinr4ImPCVL12jCs/
+X+9X1RdjQwXLiq5+oE6uK/AikvREqU+dsW3HCpRyvRgBSw+XUQb0XNay/gaWZyCD
+JtSjVUSZjGjm5ZaXe6WF5awCqN5HVL/VJVqyyD4x1DWqQPlqjacm730YXM/VFa5Z
+VOytAgcXlkxQfHCgzAQ0V9OMOCFgIUPBTmEbBFdKslB4Eod4T5skHIZ/1Lx4yp6q
+AcxKn6DJWYDosdAur1fgtaYjHL9ZDcjO1HdWjWb4ycVM4Ks7hMVWCzbcXT2LXcFS
+TW/negAmJ7XqsronicJ8MMytj/t/2ODm3EvY5WyFT5ZoluVOvFc0B59dnVvjvHx4
++v7XoJ/RUlZKY0cFcI3O76qYU0r09xqBNaJoQCfC+63zssT+z2l8W9T+eNzIkh1L
+CQJK3JPnfvu0IqRRLA8mTBFZIgSPyDBZjbUOF7A9zH7codoK+D0DZrP8BKtmJLjv
+Vu3rQIVfKzoX6/ekFclGeS+ZJwFvfmziV1FoHIbLjt4omz0ZRJZd0cOD5ci2WJPA
+9wj6nsQlQlfAjy9lRMdJ5/SExCSTfFF+iZf3dQ9TcDlRmv9Cm5c45n7Ces3PLMZ5
+NMp34hortYxmld0zpuhabK1BAClMPkY0LgebpFRtnc5oJVanR+U=
+=JIXm
+-----END PGP SIGNATURE-----
